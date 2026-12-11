@@ -14,3 +14,8 @@ Expr.parse("5[V] / 100[ohm]").flatMap(Expr.eval(_, Map.empty))   // 1/20 (A)
 ```
 
 Used by okay-weft's `calc` subsystem and okay-teach's equations engine (laws as data, a solver).
+
+```scala
+resolvers += "okay-calc" at "https://okay-effects.github.io/okay-calc/maven"
+libraryDependencies += "io.github.okay-effects" %%% "okay-calc" % "0.1.0"
+```
