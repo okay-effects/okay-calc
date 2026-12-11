@@ -1,0 +1,24 @@
+[debug] [zinc] IncrementalCompile -----------
+[debug] IncrementalCompile.incrementalCompile
+[debug] previous = Stamps for: 0 products, 0 sources, 0 libraries
+[debug] current source = Set(${BASE}/core/src/test/scala/okay/calc/CalcSuite.scala)
+[debug] > initialChanges = InitialChanges(Changes(added = Set(${BASE}/core/src/test/scala/okay/calc/CalcSuite.scala), removed = Set(), changed = Set(), unmodified = ...),Set(),Set(),API Changes: Set())
+[debug] Full compilation, no sources in previous analysis.
+[debug] all 1 sources are invalidated
+[debug] Initial set of included nodes: 
+[debug] Recompiling all sources: number of invalidated sources > 50.0 percent of all sources
+[debug] compilation cycle 1
+[info] compiling 1 Scala source to /Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/test-classes ...
+[debug] Returning already retrieved and compiled bridge: /Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-sbt-bridge/3.3.8/scala3-sbt-bridge-3.3.8.jar.
+[debug] [zinc] Running cached compiler 55ccfbf1 for Scala Compiler version 3.3.8
+[debug] [zinc] The Scala compiler is invoked with:
+[debug] 	-deprecation
+[debug] 	-feature
+[debug] 	-Wunused:all
+[debug] 	-Werror
+[debug] 	-Xplugin:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/nscplugin_3.3.8/0.5.12/nscplugin_3.3.8-0.5.12.jar
+[debug] 	-P:scalanative:positionRelativizationPaths:/Users/sergiy/work/my/okay-calc/core/.native/src/test/scala;/Users/sergiy/work/my/okay-calc/core/.native/src/test/scala-3;/Users/sergiy/work/my/okay-calc/core/.native/src/test/java;/Users/sergiy/work/my/okay-calc/core/src/test/scala-3;/Users/sergiy/work/my/okay-calc/core/src/test/scala;/Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/src_managed/test
+[debug] 	-classpath
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/test-classes:/Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/classes:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.3.8/scala3-library_3-3.3.8.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/test-interface_native0.5_3/0.5.12/test-interface_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/scala3lib_native0.5_3/3.3.8%2B0.5.12/scala3lib_native0.5_3-3.3.8%2B0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/nativelib_native0.5_3/0.5.12/nativelib_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/clib_native0.5_3/0.5.12/clib_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/posixlib_native0.5_3/0.5.12/posixlib_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/windowslib_native0.5_3/0.5.12/windowslib_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/javalib_native0.5_3/0.5.12/javalib_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/auxlib_native0.5_3/0.5.12/auxlib_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scalameta/munit_native0.5_3/1.2.3/munit_native0.5_3-1.2.3.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.18/scala-library-2.13.18.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/test-interface-sbt-defs_native0.5_3/0.5.12/test-interface-sbt-defs_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/scalalib_native0.5_2.13/2.13.18%2B0.5.12/scalalib_native0.5_2.13-2.13.18%2B0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scalameta/munit-diff_native0.5_3/1.2.3/munit-diff_native0.5_3-1.2.3.jar
+[debug] Scala compilation took 0.773377209 s
+[info] done compiling

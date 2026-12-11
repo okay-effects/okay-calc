@@ -1,0 +1,6 @@
+[debug] [zinc] IncrementalCompile -----------
+[debug] IncrementalCompile.incrementalCompile
+[debug] previous = Stamps for: 35 products, 2 sources, 2 libraries
+[debug] current source = Set(${BASE}/core/src/main/scala/okay/calc/Expr.scala, ${BASE}/core/src/main/scala/okay/calc/Quantities.scala)
+[debug] > initialChanges = InitialChanges(Changes(added = Set(), removed = Set(), changed = Set(), unmodified = ...),Set(),Set(),API Changes: Set())
+[debug] No changes

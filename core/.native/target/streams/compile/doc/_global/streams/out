@@ -1,0 +1,23 @@
+[info] Main Scala API documentation to /Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/api...
+[debug] Returning already retrieved and compiled bridge: /Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-sbt-bridge/3.3.8/scala3-sbt-bridge-3.3.8.jar.
+[debug] Calling Dottydoc with arguments  (ScaladocInterface):
+[debug] 	-d
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/api
+[debug] 	-deprecation
+[debug] 	-feature
+[debug] 	-Wunused:all
+[debug] 	-Werror
+[debug] 	-Xplugin:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/nscplugin_3.3.8/0.5.12/nscplugin_3.3.8-0.5.12.jar
+[debug] 	-project
+[debug] 	okay-calc
+[debug] 	-classpath
+[debug] 	/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.3.8/scala3-library_3-3.3.8.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/scala3lib_native0.5_3/3.3.8%2B0.5.12/scala3lib_native0.5_3-3.3.8%2B0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/nativelib_native0.5_3/0.5.12/nativelib_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/clib_native0.5_3/0.5.12/clib_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/posixlib_native0.5_3/0.5.12/posixlib_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/windowslib_native0.5_3/0.5.12/windowslib_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/javalib_native0.5_3/0.5.12/javalib_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/auxlib_native0.5_3/0.5.12/auxlib_native0.5_3-0.5.12.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.18/scala-library-2.13.18.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-native/scalalib_native0.5_2.13/2.13.18%2B0.5.12/scalalib_native0.5_2.13-2.13.18%2B0.5.12.jar
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/classes/okay/calc/Dim.tasty
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/classes/okay/calc/Expr.tasty
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/classes/okay/calc/Quantity.tasty
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/classes/okay/calc/Rational.tasty
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/classes/okay/calc/SiUnit.tasty
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/classes/okay/calc/Units.tasty
+[info] Skipping unused scalacOptions: -Xplugin, -Werror
+[warn] Setting -Xplugin is currently not supported.
+[info] Main Scala API documentation successful.

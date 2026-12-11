@@ -1,0 +1,9 @@
+[debug] Running TaskDef(okay.calc.CalcSuite, scala.scalanative.testinterface.common.Serializer$FingerprintSerializer$$anon$5@695cc439, false, [SuiteSelector])
+[debug] Running TaskDef(okay.calc.CalcFunctionsSuite, scala.scalanative.testinterface.common.Serializer$FingerprintSerializer$$anon$5@19d2051, false, [SuiteSelector])
+[debug] Running TaskDef(okay.calc.CalcSyntaxSuite, scala.scalanative.testinterface.common.Serializer$FingerprintSerializer$$anon$5@4906b85e, false, [SuiteSelector])
+[debug] Summary for munit not available.
+[info] Passed: Total 5, Failed 0, Errors 0, Passed 5
+[debug] Passed tests:
+[debug] 	okay.calc.CalcSuite
+[debug] 	okay.calc.CalcFunctionsSuite
+[debug] 	okay.calc.CalcSyntaxSuite

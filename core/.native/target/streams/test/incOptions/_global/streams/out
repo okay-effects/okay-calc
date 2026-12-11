@@ -1,0 +1,14 @@
+[debug] Created transactional ClassFileManager with tempDir = /Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/test-classes.bak
+[debug] About to delete class files:
+[debug] We backup class files:
+[debug] Created transactional ClassFileManager with tempDir = /Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/test-classes.bak
+[debug] About to delete class files:
+[debug] We backup class files:
+[debug] Registering generated classes:
+[debug] 	CalcFunctionsSuite.class
+[debug] 	CalcSyntaxSuite.class
+[debug] 	CalcSuite.class
+[debug] 	CalcFunctionsSuite.tasty
+[debug] 	CalcSyntaxSuite.tasty
+[debug] 	CalcSuite.tasty
+[debug] Removing the temporary directory used for backing up class files: /Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/test-classes.bak

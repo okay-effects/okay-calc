@@ -1,0 +1,9 @@
+[debug] Running TaskDef(okay.calc.CalcSuite, org.scalajs.testing.common.Serializer$FingerprintSerializer$$anon$5@72529c6c, false, [SuiteSelector])
+[debug] Running TaskDef(okay.calc.CalcSyntaxSuite, org.scalajs.testing.common.Serializer$FingerprintSerializer$$anon$5@430b9d83, false, [SuiteSelector])
+[debug] Running TaskDef(okay.calc.CalcFunctionsSuite, org.scalajs.testing.common.Serializer$FingerprintSerializer$$anon$5@7d7c3046, false, [SuiteSelector])
+[debug] Summary for munit not available.
+[info] Passed: Total 5, Failed 0, Errors 0, Passed 5
+[debug] Passed tests:
+[debug] 	okay.calc.CalcFunctionsSuite
+[debug] 	okay.calc.CalcSyntaxSuite
+[debug] 	okay.calc.CalcSuite

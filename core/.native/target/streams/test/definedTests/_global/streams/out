@@ -1,0 +1,2 @@
+[debug] Subclass fingerprints: List((munit.Suite,false,scala.scalanative.testinterface.common.Serializer$FingerprintSerializer$$anon$5@6aef9619), (munit.Suite,true,scala.scalanative.testinterface.common.Serializer$FingerprintSerializer$$anon$5@6ece07e7))
+[debug] Annotation fingerprints: List()

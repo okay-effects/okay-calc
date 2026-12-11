@@ -1,0 +1,21 @@
+[info] Main Scala API documentation to /Users/sergiy/work/my/okay-calc/core/.jvm/target/scala-3.3.8/api...
+[debug] Returning already retrieved and compiled bridge: /Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-sbt-bridge/3.3.8/scala3-sbt-bridge-3.3.8.jar.
+[debug] Calling Dottydoc with arguments  (ScaladocInterface):
+[debug] 	-d
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.jvm/target/scala-3.3.8/api
+[debug] 	-deprecation
+[debug] 	-feature
+[debug] 	-Wunused:all
+[debug] 	-Werror
+[debug] 	-project
+[debug] 	okay-calc
+[debug] 	-classpath
+[debug] 	/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.3.8/scala3-library_3-3.3.8.jar:/Users/sergiy/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.18/scala-library-2.13.18.jar
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.jvm/target/scala-3.3.8/classes/okay/calc/Dim.tasty
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.jvm/target/scala-3.3.8/classes/okay/calc/Expr.tasty
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.jvm/target/scala-3.3.8/classes/okay/calc/Quantity.tasty
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.jvm/target/scala-3.3.8/classes/okay/calc/Rational.tasty
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.jvm/target/scala-3.3.8/classes/okay/calc/SiUnit.tasty
+[debug] 	/Users/sergiy/work/my/okay-calc/core/.jvm/target/scala-3.3.8/classes/okay/calc/Units.tasty
+[info] Skipping unused scalacOptions: -Werror
+[info] Main Scala API documentation successful.

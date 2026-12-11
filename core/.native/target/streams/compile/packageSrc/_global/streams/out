@@ -1,0 +1,7 @@
+[debug] Packaging /Users/sergiy/work/my/okay-calc/core/.native/target/scala-3.3.8/okay-calc_native0.5_3-0.1.0-sources.jar ...
+[debug] Input file mappings:
+[debug] 	okay/calc/Expr.scala
+[debug] 	  /Users/sergiy/work/my/okay-calc/core/src/main/scala/okay/calc/Expr.scala
+[debug] 	okay/calc/Quantities.scala
+[debug] 	  /Users/sergiy/work/my/okay-calc/core/src/main/scala/okay/calc/Quantities.scala
+[debug] Done packaging.

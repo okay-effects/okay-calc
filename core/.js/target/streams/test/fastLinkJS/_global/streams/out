@@ -1,0 +1,27 @@
+[info] Fast optimizing /Users/sergiy/work/my/okay-calc/core/.js/target/scala-3.3.8/okay-calc-test-fastopt
+[debug] Linker: Compute reachability: 346234 us
+[debug] Linker: Assemble LinkedClasses: 38741 us
+[debug] Linker: 397000 us
+[debug] Desugarer: Desugar: 36568 us
+[debug] Desugarer: 36782 us
+[debug] Optimizer: Batch mode: true
+[debug] Optimizer: Incremental part: 67739 us
+[debug] Optimizer: Elidable constructors: 3435 us
+[debug] Optimizer: Optimizing 9588 methods.
+[debug] Optimizer: Optimizer part: 932309 us
+[debug] Optimizer: 1024493 us
+[debug] Refiner: Compute reachability: 101009 us
+[debug] Refiner: Assemble LinkedClasses: 51109 us
+[debug] Refiner: 154367 us
+[debug] Module Splitter: Calculate Dependency Info: 1737 us
+[debug] Module Splitter: Analyze Modules: 353 us
+[debug] Module Splitter: Assemble Modules: 5251 us
+[debug] Module Splitter: 8509 us
+[debug] Emitter: Generate Classes: 744997 us
+[debug] Emitter: Write trees: 36076 us
+[debug] Emitter: Class tree cache stats: reused: 0 -- invalidated: 1101
+[debug] Emitter: Method tree cache stats: reused: 0 -- invalidated: 5189
+[debug] Emitter: Pre prints: 7509
+[debug] Emitter: 814511 us
+[debug] BasicBackend: Write result: 116723 us
+[debug] BasicBackend: total modules: 1; re-written: 1
