@@ -10,6 +10,17 @@ class CalcSuite extends munit.FunSuite:
     assertEquals(q("100 km/h").in(Units.parse("m/s").get), Some(Rational(250) / Rational(9)))
     assertEquals(q("3 kWh").value, Rational(10800000))
 
+  test("units as words and powers as digits: years, days, hours, cm2, m³; a symbol is not a plural"):
+    assertEquals(q("2 years").value, Rational(63115200))
+    assertEquals(q("3 days").value, Rational(259200))
+    assertEquals(q("1 week").value, q("7 d").value)
+    assertEquals(q("2 hours").value, q("120 minutes").value)
+    assertEquals(q("4 cm2").value, Rational(4) / Rational(10000))
+    assertEquals(q("4 cm2").dim, Dim.length.pow(2))
+    assertEquals(q("2 m³").dim, Dim.length.pow(3))
+    assertEquals(q("5 ms").value, Rational(1) / Rational(200))
+    assertEquals(q("3 N/cm2").dim, Units.parse("Pa").get.dim)
+
 
 class CalcSyntaxSuite extends munit.FunSuite:
   private def ev(s: String, v: Map[String, Rational] = Map.empty) =

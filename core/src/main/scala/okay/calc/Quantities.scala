@@ -71,14 +71,24 @@ object Units:
     SiUnit("Pa", newton / length.pow(2), r(1)), SiUnit("Hz", none / time, r(1)), SiUnit("C", current * time, r(1)),
     SiUnit("V", joule / (current * time), r(1)), SiUnit("Ω", joule / (current * time) / current, r(1)), SiUnit("ohm", joule / (current * time) / current, r(1)),
     SiUnit("min", time, r(60)), SiUnit("h", time, r(3600)), SiUnit("l", length.pow(3), r(1, 1000)),
-    SiUnit("t", mass, r(1000)), SiUnit("Wh", joule, r(3600)))
+    SiUnit("t", mass, r(1000)), SiUnit("Wh", joule, r(3600)), SiUnit("d", time, r(86400)),
+    SiUnit("week", time, r(604800)), SiUnit("yr", time, r(31557600)))   // the Julian year, 365.25 d
+  /** the units a task writes as words: "3 years", "2 hours", "a day" */
+  private val words: Map[String, String] = Map("sec" -> "s", "second" -> "s", "minute" -> "min", "mins" -> "min",
+    "hour" -> "h", "hr" -> "h", "hrs" -> "h", "day" -> "d", "year" -> "yr", "yrs" -> "yr", "y" -> "yr",
+    "liter" -> "l", "litre" -> "l", "L" -> "l", "gram" -> "g", "meter" -> "m", "metre" -> "m")
+  /** a word to its symbol, the plural too ("years"); a symbol is never read as a plural ("ms" stays milliseconds) */
+  private def word(name: String): String =
+    val singular = if name.length > 3 && name.endsWith("s") then name.dropRight(1) else name
+    words.get(name).orElse(words.get(singular)).orElse(Option.when(singular == "week")("week")).getOrElse(name)
   private val prefixes: Vector[(String, Rational)] = Vector("G" -> r(1000000000), "M" -> r(1000000), "k" -> r(1000),
     "c" -> r(1, 100), "m" -> r(1, 1000), "µ" -> r(1, 1000000), "u" -> r(1, 1000000), "n" -> r(1, 1000000000))
   private val prefixed = Set("m", "g", "s", "N", "J", "W", "Pa", "Hz", "C", "V", "Ω", "ohm", "A", "Wh", "l", "mol")
 
   /** one unit by name, with a prefix where the unit takes one (`kg` is a prefixed `g`) */
   def one(name: String): Option[SiUnit] =
-    named.find(_.name == name).orElse(prefixes.collectFirst {
+    val n = word(name)
+    named.find(_.name == n).map(u => if n == name then u else u.copy(name = name)).orElse(prefixes.collectFirst {
       case (p, k) if name.startsWith(p) && prefixed(name.drop(p.length)) =>
         named.find(_.name == name.drop(p.length)).map(u => SiUnit(name, u.dim, u.scale * k)) }.flatten)
 
@@ -93,8 +103,11 @@ object Units:
           if p == "/" then Some((dim, scale, -1))
           else if p == "*" || p == "·" then Some((dim, scale, 1))
           else
-            val (name, k) = p.split('^') match
+            val q = p.replace("²", "^2").replace("³", "^3")
+            val (name, k) = q.split('^') match
               case Array(n, e) => (n, e.toIntOption)
+              case Array(n) if one(n).isEmpty && n.length > 1 && "23".contains(n.last) && one(n.init).nonEmpty =>
+                (n.init, Some(n.last - '0'))   // "cm2", "m3": the power written as a digit
               case Array(n) => (n, Some(1))
               case _ => ("", None)
             for e <- k; u <- one(name) yield (dim * u.dim.pow(sign * e), scale * u.scale.pow(sign * e), sign)
