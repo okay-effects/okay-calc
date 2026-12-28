@@ -255,6 +255,7 @@ object Expr:
     case Var(n) => dims.get(n).toRight(s"$n has no dimension declared")
     case Num(_) => Right(Dim.none)
     case Add(a, b) => same(a, b, dims, "+")
+    case Sub(Num(z), b) if z.isZero => dim(b, dims)   // -b, as it is read: a zero is of any dimension
     case Sub(a, b) => same(a, b, dims, "-")
     case Mul(a, b) => for x <- dim(a, dims); y <- dim(b, dims) yield x * y
     case Div(a, b) => for x <- dim(a, dims); y <- dim(b, dims) yield x / y

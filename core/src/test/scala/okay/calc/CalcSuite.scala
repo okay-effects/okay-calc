@@ -79,3 +79,10 @@ class CalcFunctionsSuite extends munit.FunSuite:
     assertEquals(Expr.parse("1/2 * m * v^2").map(_.toString), Right("1 / 2 * m * v^2"))
     assertEquals(Expr.Pow(Expr.Num(Rational(-2)), 2).toString, "(-2)^2")
   }
+
+  test("-x has the dimension of x") {
+    val dims = Map("m" -> Dim.mass, "t" -> Dim.time)
+    assertEquals(Expr.parse("-m * t").flatMap(Expr.dim(_, dims)), Right(Dim.mass * Dim.time))
+    assertEquals(Expr.parse("-m + 2 * m").flatMap(Expr.dim(_, dims)), Right(Dim.mass))
+    assert(Expr.parse("1 - m").flatMap(Expr.dim(_, dims)).isLeft)
+  }
