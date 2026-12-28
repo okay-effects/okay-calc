@@ -30,18 +30,29 @@ enum Expr:
     case Call(_, as) => as.flatMap(_.vars)
     case PowE(a, b) => a.vars ++ b.vars
 
+  /** as it is written; read again it has the same value */
   override def toString: String = this match
     case Var(n) => n
     case Num(v) => v.show()
     case Add(a, b) => s"($a + $b)"
     case Sub(a, b) => s"($a - $b)"
-    case Mul(a, b) => s"$a * $b"
-    case Div(a, b) => s"$a / $b"
-    case Pow(a, k) => s"$a^$k"
+    case Mul(a, b) => s"$a * $b" // a sum has its own brackets
+    case Div(a, b) => s"$a / ${b.factor}"
+    case Pow(a, k) => s"${a.base}^$k"
     case Sqrt(a) => s"sqrt($a)"
     case Lit(q) => s"${q.value.show()}[${q.dim}]"
+    case Call(n, Vector()) if Expr.constants(n) => n
     case Call(n, as) => s"$n(${as.mkString(", ")})"
-    case PowE(a, b) => s"$a^($b)"
+    case PowE(a, b) => s"${a.base}^($b)"
+  /** what is divided by, whole: a / (b * c) */
+  private def factor: String = this match
+    case Mul(_, _) | Div(_, _) => s"($this)"
+    case _ => toString
+  /** what is raised, whole: (a * b)^2, (a^2)^3, (-2)^2 */
+  private def base: String = this match
+    case Mul(_, _) | Div(_, _) | Pow(_, _) | PowE(_, _) => s"($this)"
+    case Num(v) if v.signum < 0 => s"($this)"
+    case _ => toString
 
 object Expr:
   private val token =

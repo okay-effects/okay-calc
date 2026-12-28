@@ -65,3 +65,17 @@ class CalcFunctionsSuite extends munit.FunSuite:
     assert(ev("irr(-100, 110)").exists(_._1.startsWith("0.1")))
     assert(ev("irr(1, 2)").isLeft)
   }
+
+  test("an expression as printed has the same value when it is read again") {
+    val at = Map("a" -> Rational(3), "b" -> Rational(5), "c" -> Rational(7))
+    val forms = List("a / (b * c)", "a / (b / c)", "a / b / c", "a * (b / c)", "(a * b)^2", "(a / b)^2", "(a^2)^3", "a^2^3",
+      "a / b^2", "a / (b + c)", "(a - b)^3", "a - (b - c)", "-a * b", "(-a)^2", "(0 - 2)^2", "a^-2", "pi * a^2",
+      "sqrt(a * b) / (2 * c)", "a^2 / (2 * b) - a^4 / (8 * b^3 * c^2)")
+    for f <- forms do
+      val e = Expr.parse(f).fold(w => fail(s"$f: $w"), identity)
+      val again = Expr.parse(e.toString).fold(w => fail(s"$f printed as $e: $w"), identity)
+      assertEquals(Expr.eval(again, at), Expr.eval(e, at), s"$f printed as $e")
+    assertEquals(Expr.parse("p^2 / (2 * m)").map(_.toString), Right("p^2 / (2 * m)"))
+    assertEquals(Expr.parse("1/2 * m * v^2").map(_.toString), Right("1 / 2 * m * v^2"))
+    assertEquals(Expr.Pow(Expr.Num(Rational(-2)), 2).toString, "(-2)^2")
+  }
