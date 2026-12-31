@@ -97,3 +97,19 @@ class CalcFunctionsSuite extends munit.FunSuite:
     assertEquals(Quantity.parse("3e-9 m"), Quantity.parse("3 nm"))
     assertEquals(Quantity.parse("5 pm"), Quantity.parse("5000 fm"))
   }
+
+  test("a unit as books write it: one over a second, brackets, a power above the line") {
+    def u(s: String) = Units.parse(s).map(u => (u.dim, u.scale)).getOrElse(fail(s"not a unit: $s"))
+    for one <- Vector("1/s", "/s", "s^-1", "s^(-1)", "s⁻¹", "Bq", "becquerel", "becquerels") do
+      assertEquals(u(one), u("Hz"), one)
+    for gas <- Vector("J/(mol*K)", "J / (mol·K)", "J/mol/K", "J*(mol*K)^-1", "(L·kPa)/(mol·K)", "J·mol⁻¹·K⁻¹") do
+      assertEquals(u(gas), u("J*mol^-1*K^-1"), gas)
+    assertEquals(u("N·m^(2)/C^(2)"), u("N*m²/C²"))
+    assertEquals(u("J/mol*K"), u("J*K/mol"))   // as before: only what is next to the stroke is under it
+    assertEquals(u("(m/s)^2"), u("m2/s2"))
+    assertEquals(u("mL"), u("cm3"))
+    assertEquals(Quantity.parse("1 atm"), Quantity.parse("101325 Pa"))
+    assertEquals(Quantity.parse("0.1 1/s"), Quantity.parse("0.1 Hz"))
+    for no <- Vector("J/(mol*K", "J)", "()", "^2", "s^", "s^(2", "1/", "x/s", "(s)x") do
+      assertEquals(Units.parse(no), None, no)
+  }

@@ -68,7 +68,9 @@ object Units:
     SiUnit("m", length, r(1)), SiUnit("g", mass, r(1, 1000)), SiUnit("s", time, r(1)), SiUnit("A", current, r(1)),
     SiUnit("K", temperature, r(1)), SiUnit("mol", amount, r(1)), SiUnit("cd", luminosity, r(1)),
     SiUnit("N", newton, r(1)), SiUnit("J", joule, r(1)), SiUnit("W", joule / time, r(1)),
-    SiUnit("Pa", newton / length.pow(2), r(1)), SiUnit("Hz", none / time, r(1)), SiUnit("C", current * time, r(1)),
+    SiUnit("Pa", newton / length.pow(2), r(1)), SiUnit("Hz", none / time, r(1)),
+    SiUnit("Bq", none / time, r(1)), SiUnit("bar", newton / length.pow(2), r(100000)),
+    SiUnit("atm", newton / length.pow(2), r(101325)), SiUnit("L", length.pow(3), r(1, 1000)), SiUnit("C", current * time, r(1)),
     SiUnit("V", joule / (current * time), r(1)), SiUnit("Ω", joule / (current * time) / current, r(1)), SiUnit("ohm", joule / (current * time) / current, r(1)),
     SiUnit("min", time, r(60)), SiUnit("h", time, r(3600)), SiUnit("l", length.pow(3), r(1, 1000)),
     SiUnit("t", mass, r(1000)), SiUnit("Wh", joule, r(3600)), SiUnit("d", time, r(86400)),
@@ -78,8 +80,8 @@ object Units:
   /** the units a task writes as words: "3 years", "2 hours", "a day" */
   private val words: Map[String, String] = Map("sec" -> "s", "second" -> "s", "minute" -> "min", "mins" -> "min",
     "hour" -> "h", "hr" -> "h", "hrs" -> "h", "day" -> "d", "year" -> "yr", "yrs" -> "yr", "y" -> "yr",
-    "liter" -> "l", "litre" -> "l", "L" -> "l", "gram" -> "g", "meter" -> "m", "metre" -> "m",
-    "electronvolt" -> "eV", "electron-volt" -> "eV")
+    "liter" -> "l", "litre" -> "l", "gram" -> "g", "meter" -> "m", "metre" -> "m",
+    "becquerel" -> "Bq", "atmosphere" -> "atm", "electronvolt" -> "eV", "electron-volt" -> "eV")
   /** a word to its symbol, the plural too ("years"); a symbol is never read as a plural ("ms" stays milliseconds) */
   private def word(name: String): String =
     val singular = if name.length > 3 && name.endsWith("s") then name.dropRight(1) else name
@@ -87,7 +89,8 @@ object Units:
   private val prefixes: Vector[(String, Rational)] = Vector("G" -> r(1000000000), "M" -> r(1000000), "k" -> r(1000),
     "c" -> r(1, 100), "m" -> r(1, 1000), "µ" -> r(1, 1000000), "u" -> r(1, 1000000), "n" -> r(1, 1000000000),
     "p" -> Rational(1, BigInt(10).pow(12)), "f" -> Rational(1, BigInt(10).pow(15)))
-  private val prefixed = Set("m", "g", "s", "N", "J", "W", "Pa", "Hz", "C", "V", "Ω", "ohm", "A", "Wh", "l", "mol", "eV")
+  private val prefixed = Set("m", "g", "s", "N", "J", "W", "Pa", "Hz", "C", "V", "Ω", "ohm", "A", "Wh", "l", "L", "mol",
+    "eV", "Bq", "bar")
 
   /** one unit by name, with a prefix where the unit takes one (`kg` is a prefixed `g`) */
   def one(name: String): Option[SiUnit] =
@@ -96,26 +99,48 @@ object Units:
       case (p, k) if name.startsWith(p) && prefixed(name.drop(p.length)) =>
         named.find(_.name == name.drop(p.length)).map(u => SiUnit(name, u.dim, u.scale * k)) }.flatten)
 
-  /** a unit expression: factors joined by `*` or `·`, divided by `/`, each with an optional `^k` ("1" alone: none) */
+  /** a unit expression: factors joined by `*` or `·`, the one after a `/` divided by; a factor is a unit, `1` ("1/s")
+   * or an expression in brackets ("J/(mol*K)"), with an optional power: `^2`, `^(-1)`, `²`, `⁻¹`. "1" alone: none */
   def parse(text: String): Option[SiUnit] =
-    val t = text.trim
-    if t.isEmpty || t == "1" then Some(SiUnit("1", Dim.none, Rational.one))
+    val t = raised(text.filterNot(_.isWhitespace))
+    if t.isEmpty then Some(SiUnit("1", Dim.none, Rational.one))
     else
-      val pieces = "[*·/]|[^*·/]+".r.findAllIn(t.replace(" ", "")).toVector
-      pieces.foldLeft(Option((Dim.none, Rational.one, 1))) { case (acc, p) =>
-        acc.flatMap { (dim, scale, sign) =>
-          if p == "/" then Some((dim, scale, -1))
-          else if p == "*" || p == "·" then Some((dim, scale, 1))
-          else
-            val q = p.replace("²", "^2").replace("³", "^3")
-            val (name, k) = q.split('^') match
-              case Array(n, e) => (n, e.toIntOption)
-              case Array(n) if one(n).isEmpty && n.length > 1 && "23".contains(n.last) && one(n.init).nonEmpty =>
-                (n.init, Some(n.last - '0'))   // "cm2", "m3": the power written as a digit
-              case Array(n) => (n, Some(1))
-              case _ => ("", None)
-            for e <- k; u <- one(name) yield (dim * u.dim.pow(sign * e), scale * u.scale.pow(sign * e), sign)
-        } }.map((d, s, _) => SiUnit(t, d, s))
+      type Got = (Dim, Rational, String)   // and what is left to read
+      def times(u: Got, v: Got, sign: Int): Got = (u._1 * v._1.pow(sign), u._2 * v._2.pow(sign), v._3)
+      def product(s: String): Option[Got] =
+        def more(got: Got): Option[Got] = got._3.headOption match
+          case Some('*' | '·') => factor(got._3.drop(1)).flatMap(v => more(times(got, v, 1)))
+          case Some('/') => factor(got._3.drop(1)).flatMap(v => more(times(got, v, -1)))
+          case _ => Some(got)
+        (if s.startsWith("/") then Some((Dim.none, Rational.one, s)) else factor(s)).flatMap(more)
+      def factor(s: String): Option[Got] =
+        if s.startsWith("(") then product(s.drop(1)).filter(_._3.startsWith(")"))
+          .flatMap((d, k, rest) => power(rest.drop(1)).map((e, rest) => (d.pow(e), k.pow(e), rest)))
+        else
+          val name = s.takeWhile(c => !"*·/^()".contains(c))
+          val rest = s.drop(name.length)
+          def unit(n: String, e: Int) = one(n).map(u => (u.dim.pow(e), u.scale.pow(e), rest))
+          if name == "1" then Some((Dim.none, Rational.one, rest))
+          else if rest.startsWith("^") then power(rest).flatMap((e, rest) =>
+            one(name).map(u => (u.dim.pow(e), u.scale.pow(e), rest)))
+          // "cm2", "m3": the power written as a digit
+          else unit(name, 1).orElse(name.lastOption.filter("23".contains(_)).flatMap(c => unit(name.init, c - '0')))
+      def power(s: String): Option[(Int, String)] =
+        if !s.startsWith("^") then Some((1, s))
+        else
+          val inside = s.startsWith("^(")
+          val n = s.drop(if inside then 2 else 1).takeWhile(c => c.isDigit || c == '-')
+          val rest = s.drop(n.length + (if inside then 2 else 1))
+          n.toIntOption.filter(_ => !inside || rest.startsWith(")")).map(_ -> (if inside then rest.drop(1) else rest))
+      product(t).filter(_._3.isEmpty).map((d, k, _) => SiUnit(text.trim, d, k))
+  private val high = "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"
+  /** a power written above the line, put after `^` */
+  private def raised(s: String): String =
+    s.indices.map { i =>
+      val at = high.indexOf(s(i).toInt)
+      if at < 0 then s(i).toString
+      else (if i > 0 && high.indexOf(s(i - 1).toInt) >= 0 then "" else "^") + (if at == 10 then "-" else at.toString)
+    }.mkString
 
 /** A QUANTITY: an exact value in coherent SI units, and its dimension */
 final case class Quantity(value: Rational, dim: Dim):
