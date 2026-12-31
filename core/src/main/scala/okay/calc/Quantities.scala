@@ -72,18 +72,22 @@ object Units:
     SiUnit("V", joule / (current * time), r(1)), SiUnit("Ω", joule / (current * time) / current, r(1)), SiUnit("ohm", joule / (current * time) / current, r(1)),
     SiUnit("min", time, r(60)), SiUnit("h", time, r(3600)), SiUnit("l", length.pow(3), r(1, 1000)),
     SiUnit("t", mass, r(1000)), SiUnit("Wh", joule, r(3600)), SiUnit("d", time, r(86400)),
+    // the electronvolt: exact, as the charge of the electron is by the SI of 2019
+    SiUnit("eV", joule, Rational(BigInt(1602176634), BigInt(10).pow(28))),
     SiUnit("week", time, r(604800)), SiUnit("yr", time, r(31557600)))   // the Julian year, 365.25 d
   /** the units a task writes as words: "3 years", "2 hours", "a day" */
   private val words: Map[String, String] = Map("sec" -> "s", "second" -> "s", "minute" -> "min", "mins" -> "min",
     "hour" -> "h", "hr" -> "h", "hrs" -> "h", "day" -> "d", "year" -> "yr", "yrs" -> "yr", "y" -> "yr",
-    "liter" -> "l", "litre" -> "l", "L" -> "l", "gram" -> "g", "meter" -> "m", "metre" -> "m")
+    "liter" -> "l", "litre" -> "l", "L" -> "l", "gram" -> "g", "meter" -> "m", "metre" -> "m",
+    "electronvolt" -> "eV", "electron-volt" -> "eV")
   /** a word to its symbol, the plural too ("years"); a symbol is never read as a plural ("ms" stays milliseconds) */
   private def word(name: String): String =
     val singular = if name.length > 3 && name.endsWith("s") then name.dropRight(1) else name
     words.get(name).orElse(words.get(singular)).orElse(Option.when(singular == "week")("week")).getOrElse(name)
   private val prefixes: Vector[(String, Rational)] = Vector("G" -> r(1000000000), "M" -> r(1000000), "k" -> r(1000),
-    "c" -> r(1, 100), "m" -> r(1, 1000), "µ" -> r(1, 1000000), "u" -> r(1, 1000000), "n" -> r(1, 1000000000))
-  private val prefixed = Set("m", "g", "s", "N", "J", "W", "Pa", "Hz", "C", "V", "Ω", "ohm", "A", "Wh", "l", "mol")
+    "c" -> r(1, 100), "m" -> r(1, 1000), "µ" -> r(1, 1000000), "u" -> r(1, 1000000), "n" -> r(1, 1000000000),
+    "p" -> Rational(1, BigInt(10).pow(12)), "f" -> Rational(1, BigInt(10).pow(15)))
+  private val prefixed = Set("m", "g", "s", "N", "J", "W", "Pa", "Hz", "C", "V", "Ω", "ohm", "A", "Wh", "l", "mol", "eV")
 
   /** one unit by name, with a prefix where the unit takes one (`kg` is a prefixed `g`) */
   def one(name: String): Option[SiUnit] =
@@ -121,6 +125,9 @@ object Quantity:
   /** "100 km/h", "9.81 m/s^2", "3,5 kg" */
   def parse(text: String): Option[Quantity] =
     val t = text.trim
-    val i = t.indexWhere(c => !(c.isDigit || c == '.' || c == ',' || c == '-' || c == 'e' || c == 'E'))
+    // an `e` is of the number only if its power follows: "3e5 m", but "3eV"
+    val i = t.indices.indexWhere { i => val c = t(i)
+      !(c.isDigit || c == '.' || c == ',' || c == '-' ||
+        (c == 'e' || c == 'E') && t.lift(i + 1).exists(n => n.isDigit || n == '-')) }
     val (num, unit) = if i < 0 then (t, "") else (t.take(i), t.drop(i))
     for v <- Rational.parse(num); u <- Units.parse(unit) yield Quantity(v * u.scale, u.dim)

@@ -86,3 +86,14 @@ class CalcFunctionsSuite extends munit.FunSuite:
     assertEquals(Expr.parse("-m + 2 * m").flatMap(Expr.dim(_, dims)), Right(Dim.mass))
     assert(Expr.parse("1 - m").flatMap(Expr.dim(_, dims)).isLeft)
   }
+
+  test("the electronvolt, with its prefixes and its word; an e before a letter is of the unit, not of the number") {
+    def j(s: String) = Quantity.parse(s).fold(fail(s))(q => (q.value.toBigDecimal.toDouble, q.dim))
+    val joule = Quantity.parse("1 J").get.dim
+    for s <- Vector("1 eV", "1eV", "1 electronvolt", "0.001 keV") do assertEquals(j(s), (1.602176634e-19, joule), s)
+    assertEquals(j("2 electronvolts"), (3.204353268e-19, joule))
+    assertEquals(j("13.6 MeV")._1, 13.6 * 1.602176634e-13, 1e-26)
+    assertEquals(Quantity.parse("3e5 m"), Quantity.parse("300 km"))
+    assertEquals(Quantity.parse("3e-9 m"), Quantity.parse("3 nm"))
+    assertEquals(Quantity.parse("5 pm"), Quantity.parse("5000 fm"))
+  }
